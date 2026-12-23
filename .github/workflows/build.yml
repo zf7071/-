@@ -1,17 +1,17 @@
-姓名: 构建
-在……之上: [推式，工作流调度(_D)]
-招聘:
-  安装包:
-    run-on: 优酷最新版本
-    步骤:
-      - uses：操作/签出@v4
-      - 跑: unzip -o 进行检查.zip
-      - uses：操作/设置-java@v4
-        和……一起: {分布泰穆林,java版: 17}
-      - uses：gradle/操作/设置-gradle@v4
-        和……一起: {gradle-version: '8.9'}
-      - 跑没有任何的
-      - uses：操作/上载工件@v4
-        和……一起:
-          姓名：apk
-          路径：app/build/outputs/apk/debug/*.apk
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o probe.zip
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.9'}
+      - run: gradle :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: app/build/outputs/apk/debug/*.apk
